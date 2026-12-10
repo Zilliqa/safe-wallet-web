@@ -24,9 +24,31 @@ const CROSSFI_SUNSET_BANNER = {
     'Dear users, Support for Safe on CrossFi will end soon. Please withdraw your funds until April 17, 2029.',
 }
 
-export const SUNSET_BANNERS: Record<string, { title: string; description: string }> = {
+const ZILLIQA_SUNSET_BANNER = {
+  title: 'Zilliqa Safe support sunsetting',
+  description:
+    'Zilliqa mainnet shuts down on December 18, 2026. This Safe interface will be discontinued on that date. ' +
+    'Please withdraw or move your funds before then.',
+  link: {
+    label: 'Read the official announcement →',
+    href: 'https://zilliqa.com/migration.html',
+  },
+}
+
+export type SunsetBannerConfig = {
+  title: string
+  description: string
+  link?: {
+    label: string
+    href: string
+  }
+}
+
+export const SUNSET_BANNERS: Record<string, SunsetBannerConfig> = {
   '4158': CROSSFI_SUNSET_BANNER,
   '4157': CROSSFI_SUNSET_BANNER,
+  '32769': ZILLIQA_SUNSET_BANNER,
+  '33101': ZILLIQA_SUNSET_BANNER,
 }
 
 // TODO: move to types
