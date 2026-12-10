@@ -5,6 +5,7 @@ import useChainId from '@/hooks/useChainId'
 import { useHasFeature } from '@/hooks/useChains'
 import { FEATURES } from '@safe-global/utils/utils/chains'
 import { SUNSET_BANNERS } from '@/config/constants.extra'
+import ExternalLink from '@/components/common/ExternalLink'
 
 const SunsetBanner = (): ReactElement | null => {
   const chainId = useChainId()
@@ -15,7 +16,17 @@ const SunsetBanner = (): ReactElement | null => {
 
   return (
     <ErrorMessage level="warning" title={banner.title}>
-      <Typography variant="body2">{banner.description}</Typography>
+      <Typography variant="body2">
+        {banner.description}
+        {banner.link && (
+          <>
+            {' '}
+            <ExternalLink href={banner.link.href} noIcon>
+              {banner.link.label}
+            </ExternalLink>
+          </>
+        )}
+      </Typography>
     </ErrorMessage>
   )
 }
